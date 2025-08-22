@@ -28,8 +28,14 @@ export default function CloseEventButton({ eventId }: Props) {
     redirect(`/events/${eventId}`)
   }
 
+  // Disable functionality until email feature is back
+  const tempCloseEvent = () => {
+    toast.error("Can't send any emails at this time.")
+  }
+
   return (
-    <Button disabled={loading} className="w-full" onClick={closeEvent}>
+    // Button is set to disabled because email feature is removed for now
+    <Button disabled className="w-full" onClick={tempCloseEvent}>
       {loading ? (
         <>
           <LoaderCircleIcon className="animate-spin" /> Loading

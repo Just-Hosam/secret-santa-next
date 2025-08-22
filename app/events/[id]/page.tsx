@@ -87,12 +87,20 @@ export default async function Event({ params }: Props) {
               link={`${process.env.BASE_DOMAIN}/participant/${id}`}
             />
           )}
-          <Link hidden={event?.closed} href={`/events/draw/${id}`}>
-            <Button disabled={participants?.length < 2}>
+          {!event?.closed && participants?.length >= 2 && (
+            <Link href={`/events/draw/${id}`}>
+              <Button>
+                <Gift />
+                Draw
+              </Button>
+            </Link>
+          )}
+          {!event?.closed && participants?.length < 2 && (
+            <Button disabled>
               <Gift />
               Draw
             </Button>
-          </Link>
+          )}
         </div>
       </div>
       {event?.closed && (
@@ -148,7 +156,7 @@ const Participants = ({
 }) => {
   return (
     <div>
-      {participants.map((participant) => (
+      {participants.map(participant => (
         <div key={participant.id} className="mt-4 border p-5 mb-4 rounded-xl">
           <div className="flex justify-between items-start gap-6">
             <div>

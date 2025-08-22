@@ -1,7 +1,7 @@
 import CloseEventButton from "@/components/layout/CloseEventButton"
 import { Button } from "@/components/ui/button"
 import prisma from "@/lib/prisma"
-import { ArrowLeftIcon } from "lucide-react"
+import { ArrowLeftIcon, InfoIcon } from "lucide-react"
 import Link from "next/link"
 
 interface Props {
@@ -19,6 +19,14 @@ export default async function CloseEvent({ params }: Props) {
           <ArrowLeftIcon />
         </Button>
       </Link>
+
+      <div className="border-2 rounded-lg bg-yellow-100 flex items-center p-6 mb-6 border-yellow-200 gap-3 text-sm">
+        <InfoIcon className="min-w-[22px]" />
+        <div>
+          Email feature is currently disabled. You will not be able to draw
+          names.
+        </div>
+      </div>
 
       <h2 className="text-3xl font-semibold mb-4">
         Draw Names for {event?.name}
